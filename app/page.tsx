@@ -1,60 +1,70 @@
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { createClient } from '@/lib/supabase/server'
-import { ThaliCard } from '@/components/ThaliCard'
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Users, Layout, Zap, Plus } from "lucide-react"
 
-export default async function HomePage() {
-  const supabase = await createClient()
-
-  // Get unique thali names
-  const { data: thalis } = await supabase
-    .from('thalis')
-    .select('name')
-
-  const uniqueThalis = new Map<string, number>()
-  thalis?.forEach((thali) => {
-    const count = uniqueThalis.get(thali.name) || 0
-    uniqueThalis.set(thali.name, count + 1)
-  })
-
-  const thaliList = Array.from(uniqueThalis.entries()).map(([name, count]) => ({
-    name,
-    recipeCount: count,
-  }))
-
+export default function Home() {
   return (
-    <div className="container mx-auto py-8 px-4">
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold mb-2">Matri</h1>
-        <p className="text-muted-foreground">
-          Indian Recipe Cost Management System
+    <main className="container mx-auto py-12 space-y-12">
+      <div className="text-center space-y-4">
+        <h1 className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
+          Matri Engineering Platform
+        </h1>
+        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          Manage your autonomous engineering agents, sprint boards, and development tasks in one place.
         </p>
       </div>
 
-      <div className="flex gap-4 mb-8">
-        <Link href="/thalis">
-          <Button>View All Thalis</Button>
+      <div className="grid md:grid-cols-3 gap-8">
+        <Link href="/agents" className="block group">
+          <Card className="h-full transition-all group-hover:shadow-lg group-hover:-translate-y-1">
+            <CardHeader>
+              <Users className="w-10 h-10 text-blue-500 mb-2" />
+              <CardTitle>Agents Dashboard</CardTitle>
+              <CardDescription>Manage and monitor your AI workforce</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="list-disc list-inside text-sm text-gray-500 space-y-1">
+                <li>Deploy new agents</li>
+                <li>Monitor status</li>
+                <li>View performance logs</li>
+              </ul>
+            </CardContent>
+          </Card>
         </Link>
-        <Link href="/recipes">
-          <Button variant="outline">Browse Recipes</Button>
-        </Link>
-        <Link href="/ingredients">
-          <Button variant="outline">Manage Ingredients</Button>
-        </Link>
-      </div>
 
-      <div className="mb-6">
-        <h2 className="text-2xl font-semibold mb-4">Featured Thalis</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {thaliList.map((thali) => (
-            <ThaliCard
-              key={thali.name}
-              name={thali.name}
-              recipeCount={thali.recipeCount}
-            />
-          ))}
-        </div>
+        <Link href="/sprints" className="block group">
+          <Card className="h-full transition-all group-hover:shadow-lg group-hover:-translate-y-1">
+            <CardHeader>
+              <Layout className="w-10 h-10 text-purple-500 mb-2" />
+              <CardTitle>Sprint Board</CardTitle>
+              <CardDescription>Kanban board for task management</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="list-disc list-inside text-sm text-gray-500 space-y-1">
+                <li>Drag & drop tasks</li>
+                <li>Assign to agents</li>
+                <li>Track progress</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/tasks/new" className="block group">
+          <Card className="h-full transition-all group-hover:shadow-lg group-hover:-translate-y-1">
+            <CardHeader>
+              <Zap className="w-10 h-10 text-amber-500 mb-2" />
+              <CardTitle>Quick Actions</CardTitle>
+              <CardDescription>Rapidly create tasks and goals</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full mt-2" variant="outline">
+                <Plus className="w-4 h-4 mr-2" /> Create Task
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
       </div>
-    </div>
+    </main>
   )
 }
